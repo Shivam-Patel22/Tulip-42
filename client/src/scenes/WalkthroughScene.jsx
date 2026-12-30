@@ -89,7 +89,7 @@ export default function WalkthroughScene() {
     }
   }, [activeRoom, walkStage, camera, setActiveRoom]);
 
-  // Animated lift ride
+  // Animated lift ride + lift door open/close
   useEffect(() => {
     if (walkStage !== 'lift') return undefined;
     const timer = setInterval(() => {
@@ -105,8 +105,16 @@ export default function WalkthroughScene() {
     return () => clearInterval(timer);
   }, [walkStage, targetFloor, setWalkStage]);
 
-  // First-person movement + wall collision
+  // Animate Lift_1 doors in lobby.glb + first-person movement + wall collision
   useFrame((_, delta) => {
+    const doorL = lobbyGltf.scene.getObjectByName('Lift_1_Door_L');
+    const doorR = lobbyGltf.scene.getObjectByName('Lift_1_Door_R');
+    if (doorL && doorR) {
+      const openOffset = walkStage === 'lobby' ? 0.45 : 0.0;
+      doorL.position.z = THREE.MathUtils.lerp(doorL.position.z, -27.25 + openOffset, Math.min(1, delta * 4));
+      doorR.position.z = THREE.MathUtils.lerp(doorR.position.z, -27.75 - openOffset, Math.min(1, delta * 4));
+    }
+
     if (walkStage !== 'flat') return;
     if (isSitting) {
       camera.position.lerp(new THREE.Vector3(1.05, 1.05, 0.55), Math.min(1, delta * 5));

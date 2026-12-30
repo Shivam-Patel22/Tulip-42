@@ -18,7 +18,8 @@ export default function IntroOverlay() {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'radial-gradient(circle at center, rgba(15,23,42,0.45), rgba(15,23,42,0.88))',
+        background: 'radial-gradient(circle at 50% 35%, rgba(148,163,184,0.35), rgba(15,23,42,0.88))',
+        backdropFilter: 'blur(4px)',
         textAlign: 'center',
         padding: 24,
       }}
@@ -27,7 +28,7 @@ export default function IntroOverlay() {
         DARMAN HETUL BUILDCON LLP · KUDASAN
       </div>
       <h1 style={{ fontSize: 'clamp(36px, 6vw, 64px)', fontWeight: 700, marginBottom: 10 }}>
-        TULIP 42
+        Tulip 42 – Darman
       </h1>
       <p style={{ color: '#cbd5e1', maxWidth: 460, marginBottom: 28, fontSize: 15 }}>
         Interactive 2 BHK Architectural Experience · 42 Residences across Wings A & B
