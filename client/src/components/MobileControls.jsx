@@ -35,10 +35,10 @@ export default function MobileControls() {
       onTouchEnd={onEnd}
       style={{
         position: 'fixed',
-        left: 20,
-        bottom: 84,
-        width: 96,
-        height: 96,
+        left: 14,
+        bottom: 76,
+        width: 82,
+        height: 82,
         borderRadius: '50%',
         background: 'rgba(15, 23, 42, 0.55)',
         border: '1px solid rgba(255,255,255,0.25)',

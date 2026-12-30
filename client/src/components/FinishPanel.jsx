@@ -18,26 +18,28 @@ export default function FinishPanel() {
 
   return (
     <div className="hud-pill left-panel">
-      <div style={{ fontSize: 11, color: '#94a3b8', marginBottom: 6, textTransform: 'uppercase' }}>Finish Level</div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 12 }}>
-        {FINISHES.map((f) => (
-          <button key={f} type="button" className={`btn ${finish === f ? 'active' : ''}`} onClick={() => setFinish(f)}>
-            {f[0].toUpperCase() + f.slice(1)}
-          </button>
-        ))}
+      <div>
+        <div style={{ fontSize: 10, color: '#94a3b8', marginBottom: 4, textTransform: 'uppercase' }}>Finish</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 6 }}>
+          {FINISHES.map((f) => (
+            <button key={f} type="button" className={`btn ${finish === f ? 'active' : ''}`} onClick={() => setFinish(f)}>
+              {f[0].toUpperCase() + f.slice(1)}
+            </button>
+          ))}
+        </div>
       </div>
 
       {finish === 'furnished' && (
-        <>
-          <div style={{ fontSize: 11, color: '#94a3b8', marginBottom: 6, textTransform: 'uppercase' }}>Interior Theme</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div>
+          <div style={{ fontSize: 10, color: '#94a3b8', marginBottom: 4, textTransform: 'uppercase' }}>Theme</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
             {THEMES.map((t) => (
               <button key={t.id} type="button" className={`btn ${theme === t.id ? 'active' : ''}`} onClick={() => setTheme(t.id)}>
                 {t.label}
               </button>
             ))}
           </div>
-        </>
+        </div>
       )}
     </div>
   );

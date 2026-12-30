@@ -1,10 +1,11 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useGLTF, OrbitControls } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useAppStore } from '../store/useAppStore.js';
 
 const FLAT_RE = /^[AB]-[1-7]0[1-3]$/;
+const LEVEL_Y = { B: 0, G: 2, 1: 5, 2: 8, 3: 11, 4: 14, 5: 17, 6: 20, 7: 23, T: 26 };
 
 export default function BuildingScene() {
   const building = useGLTF('/models/building.glb');
@@ -13,7 +14,9 @@ export default function BuildingScene() {
 
   const selectedFlat = useAppStore((s) => s.selectedFlat);
   const setSelectedFlat = useAppStore((s) => s.setSelectedFlat);
+  const selectedLevel = useAppStore((s) => s.selectedLevel);
   const mode = useAppStore((s) => s.mode);
+  const orbitRef = useRef();
   const { camera } = useThree();
 
   const highlightMat = useMemo(
@@ -21,7 +24,13 @@ export default function BuildingScene() {
     []
   );
 
-  // Store original materials once, then apply highlight to selectedFlat
+  useEffect(() => {
+    if (mode === 'building') {
+      camera.position.set(42, 24, 52);
+      camera.lookAt(14.5, 11, 28);
+    }
+  }, [mode, camera]);
+
   useEffect(() => {
     building.scene.traverse((obj) => {
       if (!obj.isMesh || !FLAT_RE.test(obj.name)) return;
@@ -30,7 +39,6 @@ export default function BuildingScene() {
     });
   }, [building.scene, selectedFlat, highlightMat]);
 
-  // Intro aerial fly-in vs normal building orbit
   useFrame((state, delta) => {
     if (mode === 'intro') {
       const t = state.clock.elapsedTime;
@@ -41,6 +49,10 @@ export default function BuildingScene() {
       );
       camera.position.lerp(targetPos, Math.min(1, delta * 1.5));
       camera.lookAt(14.5, 11, 28);
+    } else if (mode === 'building' && orbitRef.current) {
+      const targetY = LEVEL_Y[selectedLevel] ?? 11;
+      orbitRef.current.target.y = THREE.MathUtils.lerp(orbitRef.current.target.y, targetY, Math.min(1, delta * 3));
+      orbitRef.current.update();
     }
   });
 
@@ -60,6 +72,7 @@ export default function BuildingScene() {
   return (
     <>
       <OrbitControls
+        ref={orbitRef}
         enabled={mode === 'building'}
         target={[14.5, 11, 28]}
         minDistance={12}
